@@ -31,7 +31,7 @@ def header(L, pre=''):
     return f'''<header><div class="wrap nav"><a class="brand" href="{d['home']}">{wordmark()}</a><nav class="links" aria-label="Navigation">{nav}</nav>
 <a class="lang" href="{d['other']}" hreflang="{'en' if L == 'fr' else 'fr'}" title="{d['otherfull']}">{d['otherlbl']}</a><button class="btn mint cxb" id="cxB" aria-expanded="false" aria-controls="cxP">{d['login']}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
 <div class="cxp" id="cxP" role="region" aria-label="{d['login']}"><div class="wrap cxg">
-<div class="cxc"><p class="cxk">{d['cx_it']}</p><p class="cxd">{d['cx_id']}</p><div class="cxl"><a href="{APP}/">{d['cx_c1']} <span>→</span></a><a href="{APP}/centre.html">{d['cx_c2']} <span>→</span></a></div></div>
+<div class="cxc cxm"><p class="cxk">{d['cx_it']}</p><p class="cxd">{d['cx_id']}</p><a class="btn deep" href="{APP}/intranet.html">{d['cx_ib']}</a><p class="cxn">{d['cx_in']}</p></div>
 <div class="cxc cxm"><p class="cxk">{d['cx_pt']}</p><p class="cxd">{d['cx_pd']}</p><a class="btn deep" href="{APP}/portail.html">{d['cx_pb']}</a><p class="cxn">{d['cx_pn']}</p></div>
 </div></div></header>'''
 
@@ -90,14 +90,14 @@ def page(L):
 </div></section></main>
 <footer><div class="wrap"><div><a class="brand" href="{d['home']}">{wordmark(24)}</a><p style="margin:12px 0 0">{', '.join(d['adr'][:2])}</p></div>
 <div><p style="margin:0;color:#fff">{d['hrT']}</p><p style="margin:4px 0 0">{d['hr'][0][0]} : {d['hr'][0][1]} · {d['hr'][1][0]} : {d['hr'][1][1]}</p></div>
-<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
+<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}/intranet.html">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
 <script>{JS}</script></body></html>'''
 
 def thanks(L):
     d = T[L]
     return f'''<!DOCTYPE html><html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{d['thanksT']}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>{CSS}</style></head><body>
-<header class="solid"><div class="wrap nav"><a class="brand" href="{d['home']}">{wordmark()}</a><a class="btn deep" href="{APP}">{d['members']}</a></div></header>
+<header class="solid"><div class="wrap nav"><a class="brand" href="{d['home']}">{wordmark()}</a><a class="btn deep" href="{APP}/intranet.html">{d['members']}</a></div></header>
 <main class="thanks"><div class="wrap"><h1>{d['thanksT']}</h1><p style="color:#cdd6e3">{d['thanksL']}</p><p><a class="btn mint" href="{d['home']}">{d['back']}</a></p></div></main></body></html>'''
 
 for p in OUT.glob('**/*'):
