@@ -91,7 +91,7 @@ def page(L):
 </div></section></main>
 <footer><div class="wrap"><div><a class="brand" href="{d['home']}">{wordmark(24)}</a><p style="margin:12px 0 0">{', '.join(d['adr'][:2])}</p></div>
 <div><p style="margin:0;color:#fff">{d['hrT']}</p><p style="margin:4px 0 0">{d['hr'][0][0]} : {d['hr'][0][1]} · {d['hr'][1][0]} : {d['hr'][1][1]}</p></div>
-<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}/intranet.html">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
+<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/documents-impots.html">{'Documents à fournir pour vos impôts' if L=='fr' else 'Tax documents checklist'}</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}/intranet.html">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
 <script>{JS}</script></body></html>'''
 
 def thanks(L):
