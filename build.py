@@ -75,7 +75,8 @@ def page(L):
 <section class="band contact" id="contact"><div class="wrap ct">
 <div class="rv"><h2>{x['talk']}</h2><p class="lead">{d['ctL']}</p>
 <div class="card"><h3>{d['adrT']}</h3><address>{'<br>'.join(d['adr'])}</address><p style="margin:12px 0 0"><a class="maplink" href="{MAPS}" rel="noopener" target="_blank">{d['map']} {ARROW}</a></p></div>
-<div class="card"><h3>{d['hrT']}</h3><table class="hours">{hr}</table></div></div>
+<div class="card"><h3>{d['hrT']}</h3><table class="hours">{hr}</table></div>
+<div class="card"><h3>{'Prendre rendez-vous' if L=='fr' else 'Book a meeting'}</h3><p style="margin:0 0 12px">{'Choisissez vous-même le moment : à notre bureau, par téléphone ou en vidéoconférence.' if L=='fr' else 'Pick a time yourself: at our office, by phone or by video call (meetings in French or English).'}</p><a class="btn mint" href="{APP}/rdv.html">{'Voir les disponibilités' if L=='fr' else 'See available times'} <span class="ar">{ARROW}</span></a></div></div>
 <form class="rv" data-d="120" name="contact" method="POST" action="{thanks_url}" data-netlify="true" netlify-honeypot="bot-field">
 <h3 class="full">{d['ctT']}</h3>
 <input type="hidden" name="form-name" value="contact"><input type="hidden" name="langue" value="{L}">
