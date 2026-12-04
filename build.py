@@ -56,8 +56,8 @@ def page(L):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}"><script>document.documentElement.classList.add('js')</script>
 <link rel="canonical" href="https://boujradcpa.com{'/' if L=='fr' else '/en/'}"><link rel="alternate" hreflang="fr-CA" href="https://boujradcpa.com/"><link rel="alternate" hreflang="en-CA" href="https://boujradcpa.com/en/"><link rel="alternate" hreflang="x-default" href="https://boujradcpa.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://boujradcpa.com{'/' if L=='fr' else '/en/'}"><meta property="og:locale" content="{'fr_CA' if L=='fr' else 'en_CA'}"><meta property="og:site_name" content="Boujrad CPA Inc.">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"AccountingService","name":"Boujrad CPA Inc.","url":"https://boujradcpa.com/","description":{json.dumps(d['desc'],ensure_ascii=False)},"areaServed":[{{"@type":"City","name":"Laval"}},{{"@type":"State","name":"Québec"}}],"address":{{"@type":"PostalAddress","addressLocality":"Laval","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["fr","en"],"logo":"https://boujradcpa.com/favicon.svg"}}</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"AccountingService","name":"Boujrad CPA Inc.","url":"https://boujradcpa.com/","description":{json.dumps(d['desc'],ensure_ascii=False)},"areaServed":[{{"@type":"City","name":"Laval"}},{{"@type":"State","name":"Québec"}}],"address":{{"@type":"PostalAddress","addressLocality":"Laval","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["fr","en"],"logo":"https://boujradcpa.com/icon-512.png"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
@@ -95,7 +95,7 @@ def page(L):
 
 def thanks(L):
     d = T[L]
-    return f'''<!DOCTYPE html><html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{d['thanksT']}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    return f'''<!DOCTYPE html><html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{d['thanksT']}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>{CSS}</style></head><body>
 <header class="solid"><div class="wrap nav"><a class="brand" href="{d['home']}">{wordmark()}</a><a class="btn deep" href="{APP}/intranet.html">{d['members']}</a></div></header>
 <main class="thanks"><div class="wrap"><h1>{d['thanksT']}</h1><p style="color:#cdd6e3">{d['thanksL']}</p><p><a class="btn mint" href="{d['home']}">{d['back']}</a></p></div></main></body></html>'''
@@ -107,7 +107,15 @@ for p in OUT.glob('**/*'):
 (OUT / 'en' / 'index.html').write_text(page('en'), encoding='utf-8')
 (OUT / 'merci.html').write_text(thanks('fr'), encoding='utf-8')
 (OUT / 'en' / 'merci.html').write_text(thanks('en'), encoding='utf-8')
-(OUT / 'favicon.svg').write_text(logo(64).replace('width="64" height="64" ', ''), encoding='utf-8')
+(OUT / 'favicon.svg').write_text(logo(64).replace('width="64" height="64" ', '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' aria-hidden="true"', ''), encoding='utf-8')
+# Icônes en PNG et .ico pour Google (résultats de recherche), les navigateurs et l'écran d'accueil des téléphones
+import shutil, subprocess
+if shutil.which('rsvg-convert'):
+    from PIL import Image
+    for n in (48, 96, 180, 192, 512):
+        subprocess.run(['rsvg-convert', '-w', str(n), '-h', str(n), '-o', str(OUT / f'icon-{n}.png'), str(OUT / 'favicon.svg')], check=True)
+    (OUT / 'apple-touch-icon.png').write_bytes((OUT / 'icon-180.png').read_bytes()); (OUT / 'icon-180.png').unlink()
+    Image.open(OUT / 'icon-96.png').save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 (OUT / '_redirects').write_text('/intranet  ' + APP + '  302\n/espace-membres  ' + APP + '  302\n/members  ' + APP + '  302\n/portail  ' + APP + '/portail.html  302\n/portal  ' + APP + '/portail.html  302\n/centre  ' + APP + '/centre.html  302\n', encoding='utf-8')
 exec(open(HERE / 'guides.py', encoding='utf-8').read())
 guides(OUT, CSS, wordmark, APP)
