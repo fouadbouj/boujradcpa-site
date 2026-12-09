@@ -21,6 +21,7 @@ def step(t, body, img=None, alt=''):
     return f'<li><b>{t}</b>{body}' + (f'<img class="shot" src="img/{img}" alt="{H.escape(alt)}" loading="lazy" width="1100">' if img else '') + '</li>'
 
 APPURL = 'https://app.boujradcpa.com'
+from guides2 import GUIDES2
 
 GUIDES = [
  dict(slug='portail-client', cat='Notre plateforme', titre='Utiliser le portail client de Boujrad CPA',
@@ -161,7 +162,7 @@ GUIDES = [
 <div class="tip"><strong>Ne tardez pas.</strong> Les versements rétroactifs sont limités : une demande trop tardive peut vous faire perdre des mois d’allocations.</div>
 <p>Nous pouvons préparer les demandes pour vous : nous vous enverrons un questionnaire dans votre portail, avec la liste exacte des pièces selon votre situation.</p>
 <div class="src"><strong>Sources officielles</strong> · <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-enfants/comment-demande.html" rel="noopener">ARC : comment demander l’ACE</a> · <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/documents-justificatifs.html" rel="noopener">ARC : documents justificatifs</a> · <a href="https://www.retraitequebec.gouv.qc.ca/fr/formulaires/formulaires-concernant-allocation-famille" rel="noopener">Retraite Québec : formulaires de l’Allocation famille</a></div>'''),
-]
+] + GUIDES2
 
 CHRONIQUES = [
  dict(slug='budget-federal-2026', date='2026-11-25', dlong='25 novembre 2026', cat='Nouveautés fiscales', titre='Budget fédéral du 5 novembre 2026 : ce qui pourrait changer pour vous',
