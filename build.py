@@ -68,7 +68,8 @@ def page(L):
 <div class="acts"><a class="btn mint" href="#contact">{d['cta1']} <span class="ar">{ARROW}</span></a><a class="btn" href="#services">{d['cta2']}</a></div></div>
 <div class="cue" aria-hidden="true"><b></b>{x['scroll']}</div></section>
 <div class="mq" aria-hidden="true"><div>{mq}</div></div>
-<section class="band" id="services"><div class="wrap"><div class="head rv"><h2>{d['svT']}</h2><p>{d['svL']}</p></div><div class="rows">{rows}</div></div></section>
+<section class="band" id="services"><div class="wrap"><div class="head rv"><h2>{d['svT']}</h2><p>{d['svL']}</p></div><div class="rows">{rows}</div>
+<div class="card rv" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between"><div style="max-width:620px"><h3 style="margin:0 0 6px">{'Commandez en ligne' if L=='fr' else 'Order online'}</h3><p style="margin:0">{'Inscription à la TPS et à la TVQ, Registraire des entreprises, relevé d’emploi, déclaration d’une année passée… Prix affiché d’avance, documents déposés dans votre portail sécurisé, carte débitée seulement à la livraison.' if L=='fr' else 'GST/QST registration, Quebec enterprise register filings, records of employment, past-year returns… Price shown upfront, documents uploaded to your secure portal, card charged only on delivery (page in French).'}</p></div><a class="btn mint" href="{APP}/services.html">{'Voir les services en ligne' if L=='fr' else 'See online services'} <span class="ar">{ARROW}</span></a></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="head rv"><h2>{x['vT']}</h2><p>{' · '.join(a for a, _ in d['facts'])}</p></div><div class="vals">{vals}</div></div></section>
 <section class="band soft" id="{ids[1]}"><div class="wrap"><div class="head rv"><h2>{d['apT']}</h2><p>{d['apL']}</p></div><ol class="steps">{steps}</ol></div></section>
 <section class="band" id="{ids[2]}"><div class="wrap"><div class="head rv"><h2>{d['clT']}</h2><p>{d['facts'][2][1]}</p></div><ul class="cl">{cl}</ul></div></section>
@@ -91,7 +92,7 @@ def page(L):
 </div></section></main>
 <footer><div class="wrap"><div><a class="brand" href="{d['home']}">{wordmark(24)}</a><p style="margin:12px 0 0">{', '.join(d['adr'][:2])}</p></div>
 <div><p style="margin:0;color:#fff">{d['hrT']}</p><p style="margin:4px 0 0">{d['hr'][0][0]} : {d['hr'][0][1]} · {d['hr'][1][0]} : {d['hr'][1][1]}</p></div>
-<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/documents-impots.html">{'Documents à fournir pour vos impôts' if L=='fr' else 'Tax documents checklist'}</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}/intranet.html">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
+<div><p style="margin:0"><a href="/guides/">Chroniques et guides</a> · <a href="{APP}/services.html">{'Services en ligne' if L=='fr' else 'Online services (FR)'}</a> · <a href="{APP}/documents-impots.html">{'Documents à fournir pour vos impôts' if L=='fr' else 'Tax documents checklist'}</a> · <a href="{APP}/portail.html">{d['cx_pt']}</a> · <a href="{APP}/intranet.html">{d['members']}</a> · <a href="{d['other']}">{d['otherfull']}</a></p><p style="margin:4px 0 0">© 2026 Boujrad CPA Inc. {d['foot']}</p></div></div></footer>
 <script>{JS}</script></body></html>'''
 
 def thanks(L):
@@ -102,7 +103,7 @@ def thanks(L):
 <main class="thanks"><div class="wrap"><h1>{d['thanksT']}</h1><p style="color:#cdd6e3">{d['thanksL']}</p><p><a class="btn mint" href="{d['home']}">{d['back']}</a></p></div></main></body></html>'''
 
 for p in OUT.glob('**/*'):
-    if p.is_file(): p.unlink()
+    if p.is_file() and 'courriel' not in p.parts: p.unlink()  # site/courriel/ (logo des courriels) n'est pas produit par le build
 (OUT / 'en').mkdir(parents=True, exist_ok=True)
 (OUT / 'index.html').write_text(page('fr'), encoding='utf-8')
 (OUT / 'en' / 'index.html').write_text(page('en'), encoding='utf-8')
