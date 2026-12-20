@@ -100,7 +100,7 @@ GUIDES = [
 <h2>ARC : vous êtes un particulier</h2><ol class="gsteps">
 <li><b>Connectez-vous à Mon dossier</b><p>Dans votre compte de l’ARC, choisissez <em>Mon dossier</em>.</p></li>
 <li><b>Allez à la gestion des représentants</b><p>Dans le menu <em>Profil</em>, choisissez l’option pour autoriser ou gérer vos représentants, puis <em>Autoriser un représentant</em>.</p></li>
-<li><b>Entrez notre identifiant</b><p>Saisissez l’identifiant que nous vous avons transmis (numéro d’entreprise du cabinet, ID Rep ou ID Groupe), puis vérifiez que c’est bien « Boujrad CPA Inc. » qui s’affiche.</p></li>
+<li><b>Entrez notre identifiant</b><p>Saisissez l’identifiant que nous vous avons transmis (numéro d’entreprise du cabinet, ID Rep ou ID Groupe), L’ARC affichera « Services professionnels Boujrad inc. » : c’est bien notre cabinet (Boujrad CPA Inc.), l’ARC affiche encore notre ancienne dénomination.</p></li>
 <li><b>Choisissez exactement ces options</b><p><strong>Niveau 2</strong> (voir et mettre à jour les renseignements), <strong>aucune date de fin</strong> (laissez le champ vide : l’autorisation reste valide sans limite) et l’<strong>accès en ligne</strong>. C’est ce qui nous permet de répondre à l’ARC et de faire toutes les corrections pour vous.</p></li>
 <li><b>Confirmez</b><p>L’accès est immédiat. Écrivez-nous dans le portail pour nous dire que c’est fait.</p></li>
 </ol>
